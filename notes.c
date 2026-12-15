@@ -173,3 +173,52 @@ ch += 1 /* ch = 'B' */
 //49. For C89 we had integer and char in one called integral type while in C99 there is no integral type but integer type was expanded to include char, bool (a unsigned integer type) and things we can enumerate on.
 
 //50. Arithmetic type it is just combination of integer and floating types.
+
+//51. Next we have escape sequences to have character that we don't have like new line etc. There are some below for examples:
+Ex. Alarms (bell) \a; Backspace \b; Form feed \f;
+
+//52. The above is for common one for extraordinary escape we use numerical escape.Just find the octal or hexadecimal value then just put it after '/'. 
+ There are two types as you can guess octal and hexadecimal escape type.
+
+//53. For octal escape type we can go for max three digit octal and unlike constant it doesn't need to start with a 0 so \33 and \033 are same and okay.
+
+//54. For hexadecimal escape type it starts with \x(x must be lowercase) followed by whatever case and length hexadecimal but it must be represented as an unsigned character.
+
+//55. When using them as a character constant it should be enclosed in single qoutes like Ex. #define ESC '\33' or '\x1b'
+
+//56. For character handling we have <ctype.h> which gives us toupper(variable) with it we can make a char uppercase, it also check if variable is 'char'.
+
+//57. Reading and writing is same as integer with %c but scanf doesn't skip space so if you want to read a input that may or may not contain a space do it like example. Ex. scanf(" %c", ch);
+
+//58. Specially for reading and writing a single character we have getchar() and putchar. Ex. ch = getchar() doesn't skip the blank space also gives a integer. Ex. putchar(ch) print it baby. Why use them these are very fast.
+
+//59. getchar() reads the one character and returns it (it is a int by the way)
+
+//60. A computer requires the operand to be in same type to compute arithmetic so compiler does this job in C this conversion is called implicit conversion. C allows explicit conversion also.
+
+//61. In implicit we go for promotion to the narrowest type which can accomodate both types like f + i will  be both f. lf + f will be both lf. So for floating we have float -> double -> long double. Interger we have int -> unsigned -> long int -> unsigned long int.
+
+//62. Note : when converting signed int to unsigned int we add or subtract by n + 1 when n is largest unsigned int. So int like -10 < 2 might be 0 if -10 is converted to unsigned int 
+
+//63. Conversation during assignment now in this right side is converted to be same as left. If it is narrow on right than it is okay but if it is narrower on left then problems start example. int i = 50.5 it will just drop the fraction. That is why while assignig float we add f to the end since a fraction number is considered double.
+
+//64. In C99 we have a little different rule for implicit conversion. For integer conversion it gives us a ranking highest from lowest. 
+1. long long int, unsigned long long int -> 2. long int, unsigned long int -> 3. int, unsinged int -> 4. short int, unsigned short int -> 5. char, signed char, unsigned char -> 6. _Bool
+
+//65. For conversion rules are same as C89, if float present go to it, if they are not float promote to int now if both int do it or go to next step, if both are signed or unsigned convert to the one with higher rank ,if unsigned have greater or equal rank than signed convert signed to unsigned, if signed operator can represent all unsigned than convert to signed, last convert to unsigned type corresponding to signed type. Note: all can be turn to _Bool where 0 is 0 all other 1.
+
+//66. Casting: It never leaves you |"|. So in C other than implicit conversion we can force it too using: (type-name) expression where type-name is the type to convert to. 
+Ex. float f, fraction_part;
+    fraction_part = f - (int) f;
+so (int) f will convert f to int dropping fraction part then f - (int) f will require (int) f to become float for subtraction. resulting in getting a float without the fraction part. 
+Note: Since C consider (type-name) to be unary operator it has high precedence.
+
+//67. type definitions: let's revisit past to make a boolean we declare a macro #define BOOL int, we can do it another way Ex. typedef int Bool; note that only B is capital it is just convention no rule. Also int before Bool. 
+
+//68. Why use type definition, portablility let's say int in one machine is 16 bit and in another 32 bit, so we can just make that vaiable a typedef of int in one and long in another. In C99 we have typedef names ending with '_t' to signify the types that may change from one machine to another.
+
+//69. 'sizeof (type-name)' it is just an operator whih will give me memory required(in bytes) to store type-name, it is an unsigned int. Other than type-name we can use it on expression. Also we can use it without () like sizeof i but since it is an unary operator it will take precedence so sizeof i + j will be (sizeof i) + j, that is why we use (). (Note: 69 with sizeof there is a joke i am missing here)
+
+//70. Printing sizeof require care as the type of sizeof expression is the implementation defined type size_t. In C89 it is an unsigned int so use lu butin C99 the trick is to use z in conversion specification followed buy usual 'u'. Ex. printf("%zu", sizeof (int))
+
+//71. 

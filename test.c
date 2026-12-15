@@ -2,10 +2,10 @@
 #include <limits.h>
 
 int main(void) {
-    int i;
-    i = 2147483647;
-    printf("%d", i + 2);
+    unsigned int i;
+
+    i = sizeof (char);
+    printf("%d", i);
+
     return 0;
 }
-//a = (b += ((c++) - d + ((--e) / (-f))))
-// 2 or 6
