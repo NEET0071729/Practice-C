@@ -213,7 +213,7 @@ Ex. float f, fraction_part;
 so (int) f will convert f to int dropping fraction part then f - (int) f will require (int) f to become float for subtraction. resulting in getting a float without the fraction part. 
 Note: Since C consider (type-name) to be unary operator it has high precedence.
 
-//67. type definitions: let's revisit past to make a boolean we declare a macro #define BOOL int, we can do it another way Ex. typedef int Bool; note that only B is capital it is just convention no rule. Also int before Bool. 
+//67. type definitions: let's revisit past to make a boolean we declare a macro #define BOOL int, we can do it another way Ex. typedef int Bool; note that only B is capital it is just convention no rule. Also int before Bool. typedef are only inside a function they are defined 
 
 //68. Why use type definition, portablility let's say int in one machine is 16 bit and in another 32 bit, so we can just make that vaiable a typedef of int in one and long in another. In C99 we have typedef names ending with '_t' to signify the types that may change from one machine to another.
 

@@ -2,10 +2,15 @@
 #include <limits.h>
 
 int main(void) {
-    unsigned int i;
+  int i2 = 1, i1 = 0, n = 1;
 
-    i = sizeof (char);
-    printf("%d", i);
+  while(i2 > i1) {
+    n++;
+    i1 = i2;
+    i2 = i1 + (i1 + 1);
+    printf("i2: %d, i1: %d, n: %d\n", i2, i1, n);
+  }
 
-    return 0;
+
+  return 0;
 }
