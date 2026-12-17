@@ -1,7 +1,6 @@
 #include <stdio.h>
 
 int main(void) {
-  int i;
   char ch;
 
   printf("Enter the number: ");
