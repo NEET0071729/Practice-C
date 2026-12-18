@@ -229,3 +229,11 @@ Note: Since C consider (type-name) to be unary operator it has high precedence.
 
 //74. Initialising the array simple. Ex. int a[2] = { 1, 2}; If the initializer is shorter than array than  the other elements will be 0. Using this we can initilaise a array of 0's. int a[3] = {0};  /* it will be a[3] = { 0, 0, 0}; */. We can also omit the array length compiler will just measure the initialiser length so 
 Ex. int a[] = { 1, 2, 3}; /* It is same as a[3] = { 1, 2, 3}; */
+
+//75. In C99 we have designated initializers, let's say you have array of 200 length but only need two places value all other zero we use this. 
+Ex. int a[200] = {[1] = 34, [56] = 8}; the value in bracket is designator.
+ We can also a mixture of two. Ex. int a[15] = {[2] = 29, 3, 4, [6] = 6}; If we leave length in this designated initializer the highest designator + 1 will be the length.
+
+//76. We can also use sizeof operator to find the total memory in bytes of array. Ex. int a[10] = {0}; sizeof (a) sould be 40. 
+
+//77. We can have multidimensional array. Ex. int a[m][n] = 0; it will be a 2d m*n array with both index starting from 0;
