@@ -221,4 +221,11 @@ Note: Since C consider (type-name) to be unary operator it has high precedence.
 
 //70. Printing sizeof require care as the type of sizeof expression is the implementation defined type size_t. In C89 it is an unsigned int so use lu butin C99 the trick is to use z in conversion specification followed buy usual 'u'. Ex. printf("%zu", sizeof (int))
 
-//71. 
+//71. Array are simple storage of same type of data values called element. To define a array we have data-type-stored array-name[integer-length-of-array]. Most of the time we have to adjust the array length we miught as well define a macro for it.
+
+//72. Array numbering is simmilar to  python start at 0 to n-1. Access to element same a[0],....a[n-1]. a[i] are lvalues so they can be variable. Note: if assihgn value to element all the other elements will have same type from then.
+
+//73. If while using loop we go outbounds using subscript then the effect is undefined.
+
+//74. Initialising the array simple. Ex. int a[2] = { 1, 2}; If the initializer is shorter than array than  the other elements will be 0. Using this we can initilaise a array of 0's. int a[3] = {0};  /* it will be a[3] = { 0, 0, 0}; */. We can also omit the array length compiler will just measure the initialiser length so 
+Ex. int a[] = { 1, 2, 3}; /* It is same as a[3] = { 1, 2, 3}; */
