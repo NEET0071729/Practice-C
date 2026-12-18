@@ -237,3 +237,15 @@ Ex. int a[200] = {[1] = 34, [56] = 8}; the value in bracket is designator.
 //76. We can also use sizeof operator to find the total memory in bytes of array. Ex. int a[10] = {0}; sizeof (a) sould be 40. 
 
 //77. We can have multidimensional array. Ex. int a[m][n] = 0; it will be a 2d m*n array with both index starting from 0;
+
+//78. Although a[m][n] looks like it would be stored in 2d in actuality it is stored in a single row like a[0][0], a[0][1]....a[0][n-1],.......a[m-1][n-1].
+
+//79. We can initialise a 2d array with a nested array.
+Ex. a[2][3] = { { 0, 1, 2},
+                { 3, 4, 5}}
+If we leave values it will make them zero only end one like row's end or a whole row below.
+We can also leave ther inner {}, because when a compiler has seen enough elements for a rowe it will move the left into next. so a[2][3] = { 0, 1, 2, 3, 4, 5};
+In C99 we have the same designate initializers so a[2][3] = {[0][0] = 1, [1][2] = 6};
+
+//80. An array that has been declared constant shouldn't be changed compiler will warn us. ex. const int a[2][3] = {0};
+                                                      
