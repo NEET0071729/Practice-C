@@ -248,4 +248,19 @@ We can also leave ther inner {}, because when a compiler has seen enough element
 In C99 we have the same designate initializers so a[2][3] = {[0][0] = 1, [1][2] = 6};
 
 //80. An array that has been declared constant shouldn't be changed compiler will warn us. ex. const int a[2][3] = {0};
-                                                      
+
+//81. Although it is previously stated we require length of arrqay but in C99 we have variable length array using. 
+Ex. int main(void) {
+  int i, n;
+
+  printf("Give the length: ");
+  scanf("%d", &n);
+
+  int a[n];
+
+  return 0;
+}
+
+Above we made VLA the length of array was decided during execution rather than compiling. It is legal for me to initialise using expressions 
+int a[j*2 + i]; also multidimensional VLA int a[m][n];. Note: there are some restrictions VLA can't have static storage duration. Also they can't have initialisers.
+
