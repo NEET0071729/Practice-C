@@ -233,6 +233,7 @@ Ex. int a[] = { 1, 2, 3}; /* It is same as a[3] = { 1, 2, 3}; */
 //75. In C99 we have designated initializers, let's say you have array of 200 length but only need two places value all other zero we use this. 
 Ex. int a[200] = {[1] = 34, [56] = 8}; the value in bracket is designator.
  We can also a mixture of two. Ex. int a[15] = {[2] = 29, 3, 4, [6] = 6}; If we leave length in this designated initializer the highest designator + 1 will be the length.
+Note: the initiazer works from left to right so a[] = {1, [0] = 2}; will be a[] = { 2} array length will be one.
 
 //76. We can also use sizeof operator to find the total memory in bytes of array. Ex. int a[10] = {0}; sizeof (a) sould be 40. 
 
@@ -264,3 +265,4 @@ Ex. int main(void) {
 Above we made VLA the length of array was decided during execution rather than compiling. It is legal for me to initialise using expressions 
 int a[j*2 + i]; also multidimensional VLA int a[m][n];. Note: there are some restrictions VLA can't have static storage duration. Also they can't have initialisers.
 
+//82. You can't copy one array into another using '=' so a = b is error. It can be done using loop or we can use memcpy from <string.h> it copies byte from b to a. memcpy(a, b, sizeof(a)); it is fast so people use it.
