@@ -285,4 +285,52 @@ Calling a function average( x, y); function is called-> x and y are copied to a 
 //88. In C89 the declaration of all variable will come before any statements, in C99 it only need to come before the statement which uses that variable.
 
 //89. If we want to write the declaration of function after it is called we will have to give function prototype before it: 
-Ex. return-type function-name ( parameters ) ; note you can skip aprameter name but not type.
+Ex. return-type function-name ( parameters ) ; note you can skip the prameters name but not type.
+
+//90. So as we know the value of argument is copied into parameters during the function call so any change in parameters value doesn't reflect on the argument.
+
+//91. Argument type conversion if it knows what to convert into like from function prototype or declaration then it is okay. If the parameter are unknown then float-> double and char, short -> int. If the values are not double then error.
+
+//92. TO give the array as a parameter in a function we normally don't know it's length but instead we will give the length as another argument. Ex.
+int sum_all (int a[], int n) {
+  int sum = 0;
+  for( int i = 0; i <n; i++) {
+      sum += a[i];
+    }
+  return sum;
+}
+
+See above we didn't specify length also while calling it sum_all(b, 100); we use b not b[] as b is the array name.
+
+//93. When passing the array as argument if modify it inside of a function the changes will still be visble on the outside.It might seems counterintuitive when looked from a variable point of view but it's not we will see later why is it so.
+
+//94. For multidimensional array in parameter of a function only first value i.e. rows can be ignored you have to fix the number of columns i.e. second dimension will have to be defined. Ex. int sumall(int a[][10], int n) {...}
+
+//95. In C99 we have magic or it's mundane name variable length array, using it we can define like this int sumall(int n, int a[n]) note order is important int n will come first.
+Or
+We can do int sumall(int n, int a[*]) where * is saying that any paramenter before it will be used.
+Or
+we can do int sumall(int, int [*])
+
+//96. Above things were simple they are 1d array not magical at all but when we go in 2d that is where magic happen. Ex.
+int sumall (int m, int n, int a[m][n]);
+int sumall (int m, int n, int a[][n]);
+int sumall (int m, int n, int a[m][*]);
+int sumall (int m, int n, int a[][*]);
+int sumall (int m, int n, int a[*][*]);
+
+//97. We can use static to tell compiler the minimum number of elements that will be present in array for faster fetching. So int sum_array(int n, int a[static 3]); means atleast 3 elements in sum_array. If array has more than 1 dimension then only the 1st dimension can be static.
+
+//98. Compound literals: sometimes we make array just to call functions and then discard the array making the initialisation go to waste. So we use compound literals, total = sum((int []) {1, 2, 3}, n);
+or 
+total = sum((int []) { i*j, j*2, l*k}, 4); since these are lvalues so they can be changed.
+Note: Compund literals follow same logic as initializers so they also have same.
+You can make them read only be adding a const as it's type total = sum_all((const int []){ 1, 2, 3, 4}, 4);
+
+//99. return: Any non-void return type function will have return statement, the type of value returned is decided by function definition so a int main will have int return if the return statement have float then it will be converted to int. A void function can have return dtstrmrnt provided there is no value being returned.
+
+//100. If you leave the return statement for non void function the behaviour is undefined.
+
+//101. In C89 people used to write main as main() {...} since there was default int in function return type which is not in C99 but we can still leave parameters but for style we add void as parameter. As for it's return value most of the time it is just a status code for testing.
+
+//102. exit(); it is in <stdlib.h> and works same as return only difference exit terminates the program no matter in which function it is called while return only terminate program if it is in main. Also is <stdlib.h> we have EXIT_SUCCESS and EXIT_FAILURE which are for values 0 and 1 just better way to use exit and return.
