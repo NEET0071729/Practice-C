@@ -266,3 +266,23 @@ Above we made VLA the length of array was decided during execution rather than c
 int a[j*2 + i]; also multidimensional VLA int a[m][n];. Note: there are some restrictions VLA can't have static storage duration. Also they can't have initialisers.
 
 //82. You can't copy one array into another using '=' so a = b is error. It can be done using loop or we can use memcpy from <string.h> it copies byte from b to a. memcpy(a, b, sizeof(a)); it is fast so people use it.
+
+//83. You can initialise a array filled with char using memset(a, 0, sizeof(a)); Note: Only for 0, -1 or single-byte type like char.
+
+//84. Defining a function:
+Ex. double average (double a, double b) //first double it return type then name of function. a and b are parameter.
+{
+  return (a + b) / 2;    //that is body.
+}
+Calling a function average( x, y); function is called-> x and y are copied to a and b then average is executed and the values are returned.
+
+//85.For functions returning nothing we give return type 'void'. it is just a type with no values weird right. If the return type is void then we can have the body empty(used in development). We can use it to decalre function with no parameters. Note: the functions will still have to be called using paranthesis. Ex. pront_dumb();
+
+//86. You can't have return array, in C89 a missing return type is default int while C99 it is a error.
+
+//87. You can declare variable but that makes them local to that function so they can't be examined or modified by another function.
+
+//88. In C89 the declaration of all variable will come before any statements, in C99 it only need to come before the statement which uses that variable.
+
+//89. If we want to write the declaration of function after it is called we will have to give function prototype before it: 
+Ex. return-type function-name ( parameters ) ; note you can skip aprameter name but not type.
