@@ -334,3 +334,11 @@ You can make them read only be adding a const as it's type total = sum_all((cons
 //101. In C89 people used to write main as main() {...} since there was default int in function return type which is not in C99 but we can still leave parameters but for style we add void as parameter. As for it's return value most of the time it is just a status code for testing.
 
 //102. exit(); it is in <stdlib.h> and works same as return only difference exit terminates the program no matter in which function it is called while return only terminate program if it is in main. Also is <stdlib.h> we have EXIT_SUCCESS and EXIT_FAILURE which are for values 0 and 1 just better way to use exit and return.
+
+//103. recursion: a function that calls itself is called recursive. Ex.
+int power(int x, int n)
+{
+  return n == 0 ? 1 : x * power(x, n - 1);
+}
+
+//104. Quicksort algo then 
